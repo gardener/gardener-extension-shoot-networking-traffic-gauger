@@ -5,7 +5,7 @@ metadata:
   namespace: {{ .Release.Namespace }}
   annotations:
     networking.resources.gardener.cloud/from-policy-pod-label-selector: all-seed-scrape-targets
-    networking.resources.gardener.cloud/from-policy-allowed-ports: '[{"port":{{ .Values.metrics.port }},"protocol":"TCP"}]'
+    networking.resources.gardener.cloud/from-policy-allowed-ports: '[{"port":{{ tpl .Values.metrics.port . }},"protocol":"TCP"}]'
     networking.resources.gardener.cloud/namespace-selectors: '[{"matchLabels":{"kubernetes.io/metadata.name":"garden"}}]'
     networking.resources.gardener.cloud/pod-label-selector-namespace-alias: extensions
 {{-  if .Values.ignoreResources }}
@@ -18,6 +18,6 @@ spec:
   selector:
 {{ include "labels" . | indent 6 }}
   ports:
-  - port: {{ .Values.metrics.port }}
+  - port: {{ tpl .Values.metrics.port . }}
     protocol: TCP
-    targetPort: {{ .Values.metrics.port }}
+    targetPort: {{ tpl .Values.metrics.port . }}
